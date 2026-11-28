@@ -31,4 +31,20 @@ jobs:
           git push origin ${{ github.event.pull_request.head.ref }}:main
       - name: Set up GitHub Pages
         run: |
-          
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            /repos/es-community-directory/${{ env.PR_NUM }}/pages \
+            -f 'build_type=legacy'
+            -f 'source[branch]=main'
+            -f 'source[path]=/'
+      - name: Request a GitHub Pages deployment
+        run: |
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            /repos/es-community-directory/${{ env.PR_NUM }}/pages/builds
+
+#      TODO comment on PR with link to deployment
