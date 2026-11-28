@@ -1,0 +1,22 @@
+name: Delete PR Deployment
+
+on:
+  pull_request:
+    types:
+      [closed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  delete-pull-request-deployment:
+    runs-on: ubuntu-latest
+    env:
+      PR_NUM: ${{ github.event.pull_request.number }}
+      GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
+    steps:
+      - name: Delete Repository
+        run: |
+          gh repo delete "es-community-directory/${{ env.PR_NUM }}" --yes
