@@ -3,7 +3,7 @@ name: Delete PR Deployment
 on:
   pull_request:
     types:
-      [closed]
+      - closed
 
 permissions:
   contents: read
