@@ -2,11 +2,12 @@ name: Deploy Pull Request
 
 on:
   pull_request:
-    created:
-    synchronize:
+    types:
+      - opened
+      - synchronize
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -18,6 +19,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
     steps:
       - name: Create Repository
+        if: github.event.action == 'opened'
         run: |
           gh repo create "es-community-directory/${{ env.PR_NUM }}" --public --description "Deployment repository for ${{ env.PR_NUM }}."
       - name: Clone PR Code
@@ -27,9 +29,10 @@ jobs:
           branch: ${{ github.event.pull_request.head.ref }}
       - name: Push Data
         run: |
-          git remote set-url origin https://github.com/es-community-directory/${{ env.PR_NUM }}
+          git remote set-url origin https://${{ env.GITHUB_TOKEN }}@github.com/es-community-directory/${{ env.PR_NUM }}.git
           git push origin ${{ github.event.pull_request.head.ref }}:main
       - name: Set up GitHub Pages
+        if: github.event.action == 'opened'
         run: |
           gh api \
             --method POST \
@@ -46,5 +49,7 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2026-03-10" \
             /repos/es-community-directory/${{ env.PR_NUM }}/pages/builds
-
-#      TODO comment on PR with link to deployment
+      - name: Add PR Comment
+        if: github.event.action == 'opened'
+        run: |
+          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview deployment of this pull request can be found here: https://es-community-directory.github.io/${{ env.PR_NUM }}\n\n*automated comment*"
