@@ -22,4 +22,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
           PR_NUM: ${{ github.event.pull_request.number || inputs.pull_request_number }}
         run: |
-          gh repo create "es-community-directory/${{ PR_NUM }}" --public --description "Deployment repository for ${{ PR_NUM }}."
+          gh repo create "es-community-directory/${{ env.PR_NUM }}" --public --description "Deployment repository for ${{ env.PR_NUM }}."
