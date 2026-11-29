@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PR_NUM: ${{ github.event.pull_request.number }}
+      GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
       OUR_GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
     steps:
       - name: Create Repository
