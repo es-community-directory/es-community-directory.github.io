@@ -86,11 +86,11 @@ jobs:
           done
       - name: Add PR Comment
         if: github.event.action == 'opened'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           echo "Commenting on PR..."
-          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview of this pull request can be found [here](https://es-community-directory.github.io/${{ env.REPO_NAME }}).
-          
-          *automated comment*"
+          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview of this pull request can be found [here](https://es-community-directory.github.io/${{ env.REPO_NAME }})."
       - name: Report Deployment to GitHub
         id: report-deployment
         run: |
