@@ -22,7 +22,6 @@ jobs:
       PR_NUM: ${{ github.event.pull_request.number }}
       REPO_NAME: "pr-${{ github.event.pull_request.number }}-deployment"
       GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
-      OUR_GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
     steps:
       - name: Create Repository
         if: github.event.action != 'synchronize'
@@ -34,7 +33,7 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha }}
-      - name: Create Commit
+      - name: Squash and Commit
         run: |
           echo "Removing .git folder..."
           rm -rf .git
@@ -46,13 +45,13 @@ jobs:
           git add .
           git commit -m "Codebase from pull request #${{ env.PR_NUM }}"
           echo "Committed pull request codebase!"
-      - name: Push Code
+      - name: Push
         run: |
           echo "Pushing codebase to new repository..."
-          git remote add origin https://${{ env.OUR_GITHUB_TOKEN }}@github.com/${{ github.repository_owner }}/${{ env.REPO_NAME }}.git
+          git remote add origin https://${{ env.GITHUB_TOKEN }}@github.com/${{ github.repository_owner }}/${{ env.REPO_NAME }}.git
           git push -u origin gh-pages --force
           echo "Repository data pushed!"
-      - name: Request a GitHub Pages deployment
+      - name: Request GitHub Pages deployment
         run: |
           echo "Attempting to deploy to GitHub Pages..."
           gh api \
@@ -63,7 +62,7 @@ jobs:
             -H "X-GitHub-Api-Version: 2026-03-10" \
             /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds || true
           echo "Deployment requested!"
-      - name: Waiting for deployment to finish
+      - name: Wait for deployment to finish
         run: |
           sleep 5
 
@@ -92,7 +91,7 @@ jobs:
           gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview of this pull request can be found [here](https://es-community-directory.github.io/${{ env.REPO_NAME }}).
           
           *automated comment*"
-      - name: Report Deployment
+      - name: Report Deployment to GitHub
         id: report-deployment
         run: |
           echo "Reporting deployment..."
