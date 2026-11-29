@@ -14,6 +14,9 @@ permissions:
 jobs:
   deploy-pull-request:
     runs-on: ubuntu-latest
+    environment:
+      name: "pr-${{ github.event.pull_request.number }}-deployment"
+      url: ${{ steps.report-deployment.outputs.preview-url }}
     env:
       PR_NUM: ${{ github.event.pull_request.number }}
       REPO_NAME: "pr-${{ github.event.pull_request.number }}-deployment"
@@ -64,3 +67,7 @@ jobs:
         if: github.event.action == 'opened'
         run: |
           gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview deployment of this pull request can be found here: https://es-community-directory.github.io/${{ env.REPO_NAME }}\n\n*automated comment*"
+      - name: Report Deployment
+        id: report-deployment
+        run: |
+          echo "preview-url=https://es-community-directory.github.io/${{ env.REPO_NAME }}" >> $GITHUB_OUTPUT
