@@ -4,6 +4,7 @@ on:
   pull_request:
     types:
       - opened
+      - reopened
       - synchronize
 
 permissions:
@@ -24,7 +25,7 @@ jobs:
       OUR_GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
     steps:
       - name: Create Repository
-        if: github.event.action == 'opened'
+        if: github.event.action != 'synchronize'
         run: |
           gh repo create "${{ github.repository_owner }}/${{ env.REPO_NAME }}" --public --description "Deployment repository for pull request #${{ env.PR_NUM }}."
       - name: Clone PR Code
@@ -46,7 +47,7 @@ jobs:
           git remote add origin https://${{ env.OUR_GITHUB_TOKEN }}@github.com/${{ github.repository_owner }}/${{ env.REPO_NAME }}.git
           git push -u origin gh-pages --force
       - name: Set up GitHub Pages
-        if: github.event.action == 'opened'
+        if: github.event.action != 'synchronize'
         run: |
           gh api \
             --method POST \
@@ -64,7 +65,7 @@ jobs:
             -H "X-GitHub-Api-Version: 2026-03-10" \
             /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds
       - name: Add PR Comment
-        if: github.event.action == 'opened'
+        if: github.event.action != 'synchronize'
         run: |
           gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview deployment of this pull request can be found here: https://es-community-directory.github.io/${{ env.REPO_NAME }}\n\n*automated comment*"
       - name: Report Deployment
