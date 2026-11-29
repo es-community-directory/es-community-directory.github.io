@@ -25,6 +25,7 @@ jobs:
       - name: Clone PR Code
         uses: actions/checkout@v7
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha }}
       - name: Push Data
         run: |
