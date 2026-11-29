@@ -5,6 +5,9 @@ name: Deploy Pull Request
 # This isn't an issue if we're just copying, but we should
 # make sure we don't run code from the pull request when
 # updating this workflow in the future.
+
+# todo: remove below comment before merging workflow file
+# note: we will need to set https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target on the main repo
 on:
   pull_request_target:
     types:
@@ -38,6 +41,7 @@ jobs:
       - name: Clone PR Code
         uses: actions/checkout@v7
         with:
+          allow-unsafe-pr-checkout: true
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha }}
       - name: Squash and Commit
