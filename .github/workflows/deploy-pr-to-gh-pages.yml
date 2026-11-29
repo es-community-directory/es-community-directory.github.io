@@ -79,6 +79,25 @@ jobs:
             -H "X-GitHub-Api-Version: 2026-03-10" \
             /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds || true
           echo "Deployment requested!"
+      - name: Waiting for deployment to finish
+        run: |
+          count=0
+          while true; do
+            ((count++))
+            if ((count>100)); then
+              echo "Waited too long, exiting loop..."
+              break
+            fi
+
+            STATUS=$(gh api "repos/$OWNER/$REPO/pages/builds/latest" --jq '.status')
+
+            if [ "$STATUS" = "built" ]; then
+              echo "Deployment complete!"
+              break
+            fi
+
+            sleep 3
+          done
       - name: Add PR Comment
         if: github.event.action != 'synchronize'
         run: |
