@@ -30,7 +30,7 @@ jobs:
       - name: Push Data
         run: |
           git remote set-url origin https://${{ env.GITHUB_TOKEN }}@github.com/es-community-directory/${{ env.PR_NUM }}.git
-          git push origin ${{ github.event.pull_request.head.ref }}:main
+          git push origin main
       - name: Set up GitHub Pages
         if: github.event.action == 'opened'
         run: |
