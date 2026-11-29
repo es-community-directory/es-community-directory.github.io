@@ -83,10 +83,10 @@ jobs:
         run: |
           count=0
           while true; do
-            ((count++))
-            if ((count>100)); then
+            ((++count))
+            if ((count > 100)); then
               echo "Waited too long, exiting loop..."
-              break
+              exit 1
             fi
 
             STATUS=$(gh api "repos/$OWNER/$REPO/pages/builds/latest" --jq '.status')
