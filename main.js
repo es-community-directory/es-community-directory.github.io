@@ -293,7 +293,7 @@ const DIRECTORY = {
 		quote: `"Now try to dominate the Republic a year post-FW."`,
 	},
 	_1111todd: {
-		name: "1111todd",
+		name: "1111todd1",
 		aka: {},
 		avatar: "./img/avatars/1010todd.png",
 		status: 1,
