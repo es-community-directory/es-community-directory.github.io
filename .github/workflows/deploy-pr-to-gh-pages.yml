@@ -27,10 +27,18 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha }}
-      - name: Push Data
+      - name: Create Commit
+        run: |
+          rm -rf .git
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Codebase from pull request #${{ env.PR_NUM }}"
+      - name: Push Code
         run: |
           git remote set-url origin https://${{ env.OUR_GITHUB_TOKEN }}@github.com/es-community-directory/${{ env.PR_NUM }}.git
-          git push origin HEAD:refs/heads/main
+          git push origin HEAD:refs/heads/main --force
       - name: Set up GitHub Pages
         if: github.event.action == 'opened'
         run: |
