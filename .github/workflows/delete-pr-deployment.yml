@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       REPO_NAME: "pr-${{ github.event.pull_request.number }}-deployment"
-      GITHUB_TOKEN: ${{ secrets.REPO_DELETION_KEY }}
+      GH_TOKEN: ${{ secrets.REPO_DELETION_KEY }}
     steps:
       - name: Delete Repository
         run: |
