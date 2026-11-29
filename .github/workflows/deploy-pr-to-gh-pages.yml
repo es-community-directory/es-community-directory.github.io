@@ -73,9 +73,11 @@ jobs:
           echo "Attempting to deploy to GitHub Pages..."
           gh api \
             --method POST \
+            --silent \
+            --include \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2026-03-10" \
-            /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds
+            /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds || true
           echo "Deployment requested!"
       - name: Add PR Comment
         if: github.event.action != 'synchronize'
