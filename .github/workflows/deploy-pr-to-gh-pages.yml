@@ -63,7 +63,7 @@ jobs:
               -H "X-GitHub-Api-Version: 2026-03-10" \
               /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages \
               -f 'build_type=legacy'
-              -f 'source[branch]=main'
+              -f 'source[branch]=gh-pages'
               -f 'source[path]=/'
           else
             echo "GitHub Pages already configured, skipping..."
