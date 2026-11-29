@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PR_NUM: ${{ github.event.pull_request.number }}
-      GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
+      OUR_GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
     steps:
       - name: Create Repository
         if: github.event.action == 'opened'
@@ -28,7 +28,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
       - name: Push Data
         run: |
-          git remote set-url origin https://${{ env.GITHUB_TOKEN }}@github.com/es-community-directory/${{ env.PR_NUM }}.git
+          git remote set-url origin https://${{ env.OUR_GITHUB_TOKEN }}@github.com/es-community-directory/${{ env.PR_NUM }}.git
           git push origin HEAD:main
       - name: Set up GitHub Pages
         if: github.event.action == 'opened'
