@@ -52,22 +52,22 @@ jobs:
           git remote add origin https://${{ env.OUR_GITHUB_TOKEN }}@github.com/${{ github.repository_owner }}/${{ env.REPO_NAME }}.git
           git push -u origin gh-pages --force
           echo "Repository data pushed!"
-      - name: Set up GitHub Pages
-        if: github.event.action != 'synchronize'
-        run: |
-          if gh api repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages; then
-            echo "GitHub Pages already configured, skipping..."
-          else
-            echo "Configuring GitHub Pages..."
-            gh api \
-              --method POST \
-              -H "Accept: application/vnd.github+json" \
-              -H "X-GitHub-Api-Version: 2026-03-10" \
-              /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages \
-              -f 'build_type=legacy' \
-              -f 'source[branch]=gh-pages' \
-              -f 'source[path]=/'
-          fi
+#      - name: Set up GitHub Pages
+#        if: github.event.action != 'synchronize'
+#        run: |
+#          if gh api repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages; then
+#            echo "GitHub Pages already configured, skipping..."
+#          else
+#            echo "Configuring GitHub Pages..."
+#            gh api \
+#              --method POST \
+#              -H "Accept: application/vnd.github+json" \
+#              -H "X-GitHub-Api-Version: 2026-03-10" \
+#              /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages \
+#              -f 'build_type=legacy' \
+#              -f 'source[branch]=gh-pages' \
+#              -f 'source[path]=/'
+#          fi
       - name: Request a GitHub Pages deployment
         run: |
           echo "Attempting to deploy to GitHub Pages..."
