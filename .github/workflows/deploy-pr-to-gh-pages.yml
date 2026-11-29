@@ -1,7 +1,12 @@
 name: Deploy Pull Request
 
+# POTENTIAL SECURITY VULNERABILITY
+# We run using unknown code from someone else's repository.
+# This isn't an issue if we're just copying, but we should
+# make sure we don't run code from the pull request when
+# updating this workflow in the future.
 on:
-  pull_request:
+  pull_request_target:
     types:
       - opened
       - reopened
