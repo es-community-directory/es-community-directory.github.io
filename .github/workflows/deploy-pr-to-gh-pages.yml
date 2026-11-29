@@ -81,7 +81,10 @@ jobs:
           echo "Deployment requested!"
       - name: Waiting for deployment to finish
         run: |
+          sleep 5
+
           count=0
+
           while true; do
             ((++count))
             if ((count > 100)); then
