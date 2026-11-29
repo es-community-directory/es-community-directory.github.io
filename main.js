@@ -280,7 +280,7 @@ const DIRECTORY = {
 		badges: ["compass"],
 	},
 	// 1010todd
-	_1010todd: {
+/*	_1010todd: {
 		name: "1010todd",
 		aka: {},
 		avatar: "./img/avatars/1010todd.png",
@@ -291,7 +291,7 @@ const DIRECTORY = {
 		roles: ["Core Member"],
 		description: `Plugin author known for Mega Freight and Galactic War. Also responsible for creating a number of models for the vanilla game.`,
 		quote: `"Now try to dominate the Republic a year post-FW."`,
-	},
+	},*/
 	// Anarchist2
 	anarchist2: {
 		name: "Anarchist2",
