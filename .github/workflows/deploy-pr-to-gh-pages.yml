@@ -102,10 +102,10 @@ jobs:
             sleep 3
           done
       - name: Add PR Comment
-        if: github.event.action != 'synchronize'
+        if: github.event.action == 'opened'
         run: |
           echo "Commenting on PR..."
-          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview deployment of this pull request can be found here: https://es-community-directory.github.io/${{ env.REPO_NAME }}
+          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview of this pull request can be found [here](https://es-community-directory.github.io/${{ env.REPO_NAME }}).
           
           *automated comment*"
       - name: Report Deployment
