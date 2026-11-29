@@ -87,7 +87,7 @@ jobs:
             sleep 3
           done
       - name: Add PR Comment
-#        if: github.event.action == 'opened'
+        if: github.event.action == 'opened'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
