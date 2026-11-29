@@ -27,6 +27,7 @@ jobs:
       - name: Create Repository
         if: github.event.action != 'synchronize'
         run: |
+          echo "Creating repository..."
           gh repo create "${{ github.repository_owner }}/${{ env.REPO_NAME }}" --public --description "Deployment repository for pull request #${{ env.PR_NUM }}."
       - name: Clone PR Code
         uses: actions/checkout@v7
@@ -35,40 +36,55 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
       - name: Create Commit
         run: |
+          echo "Removing .git folder..."
           rm -rf .git
           git init
           git branch -m gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          echo "Committing changes..."
           git add .
           git commit -m "Codebase from pull request #${{ env.PR_NUM }}"
+          echo "Committed pull request codebase!"
       - name: Push Code
         run: |
+          echo "Pushing codebase to new repository..."
           git remote add origin https://${{ env.OUR_GITHUB_TOKEN }}@github.com/${{ github.repository_owner }}/${{ env.REPO_NAME }}.git
           git push -u origin gh-pages --force
+          echo "Repository data pushed!"
       - name: Set up GitHub Pages
         if: github.event.action != 'synchronize'
         run: |
-          gh api \
-            --method POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2026-03-10" \
-            /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages \
-            -f 'build_type=legacy'
-            -f 'source[branch]=main'
-            -f 'source[path]=/'
+          if gh api repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages; then
+            echo "Configuring GitHub Pages..."
+            gh api \
+              --method POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2026-03-10" \
+              /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages \
+              -f 'build_type=legacy'
+              -f 'source[branch]=main'
+              -f 'source[path]=/'
+          else
+            echo "GitHub Pages already configured, skipping..."
+          fi
       - name: Request a GitHub Pages deployment
         run: |
+          echo "Attempting to deploy to GitHub Pages..."
           gh api \
             --method POST \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2026-03-10" \
             /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds
+          echo "Deployment requested!"
       - name: Add PR Comment
         if: github.event.action != 'synchronize'
         run: |
+          echo "Commenting on PR..."
           gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview deployment of this pull request can be found here: https://es-community-directory.github.io/${{ env.REPO_NAME }}\n\n*automated comment*"
       - name: Report Deployment
         id: report-deployment
         run: |
+          echo "Reporting deployment..."
           echo "preview-url=https://es-community-directory.github.io/${{ env.REPO_NAME }}" >> $GITHUB_OUTPUT
+          echo "Done!"
