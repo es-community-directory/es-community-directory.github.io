@@ -292,6 +292,18 @@ const DIRECTORY = {
 		description: `Plugin author known for Mega Freight and Galactic War. Also responsible for creating a number of models for the vanilla game.`,
 		quote: `"Now try to dominate the Republic a year post-FW."`,
 	},
+	_1111todd: {
+		name: "1111todd",
+		aka: {},
+		avatar: "./img/avatars/1010todd.png",
+		status: 1,
+		pronouns: "they/them",
+		country: "us",
+		github: "https://github.com/1110todd",
+		roles: ["Core Member"],
+		description: `A description goes here.`,
+		quote: `"Why is this blank?"`,
+	},
 	// Anarchist2
 	anarchist2: {
 		name: "Anarchist2",
