@@ -20,4 +20,8 @@ jobs:
     steps:
       - name: Delete Repository
         run: |
-          gh repo delete "${{ github.repository_owner }}/${{ env.REPO_NAME }}" --yes
+          gh api \
+            --method DELETE \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}
