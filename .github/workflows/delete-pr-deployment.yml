@@ -14,9 +14,10 @@ jobs:
   delete-pull-request-deployment:
     runs-on: ubuntu-latest
     env:
-      PR_NUM: ${{ github.event.pull_request.number }}
+      REPO_NAME: ${{ github.event.pull_request.number }}
+      GH_TOKEN: ${{ secrets.DEPLOY_KEY }}
       GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
     steps:
       - name: Delete Repository
         run: |
-          gh repo delete "es-community-directory/${{ env.PR_NUM }}" --yes
+          gh repo delete "${{ github.repository_owner }}/${{ env.REPO_NAME }}" --yes
