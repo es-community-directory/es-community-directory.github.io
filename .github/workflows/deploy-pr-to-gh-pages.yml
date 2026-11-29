@@ -102,7 +102,9 @@ jobs:
         if: github.event.action != 'synchronize'
         run: |
           echo "Commenting on PR..."
-          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview deployment of this pull request can be found here: https://es-community-directory.github.io/${{ env.REPO_NAME }}\n\n*automated comment*"
+          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview deployment of this pull request can be found here: https://es-community-directory.github.io/${{ env.REPO_NAME }}
+          
+          *automated comment*"
       - name: Report Deployment
         id: report-deployment
         run: |
