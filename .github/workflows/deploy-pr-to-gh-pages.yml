@@ -29,15 +29,16 @@ jobs:
       name: "pr-${{ github.event.pull_request.number }}-deployment"
       url: ${{ steps.report-deployment.outputs.preview-url }}
     env:
+      GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
       PR_NUM: ${{ github.event.pull_request.number }}
       REPO_NAME: "pr-${{ github.event.pull_request.number }}-deployment"
-      GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
+      REPO_OWNER: "es-community-directory"
     steps:
       - name: Create Repository
         if: github.event.action != 'synchronize'
         run: |
           echo "Creating repository..."
-          gh repo create "${{ github.repository_owner }}/${{ env.REPO_NAME }}" --public --description "Deployment repository for pull request #${{ env.PR_NUM }}."
+          gh repo create "${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}" --public --description "Deployment repository for pull request #${{ env.PR_NUM }}."
       - name: Clone PR Code
         uses: actions/checkout@v7
         with:
@@ -59,7 +60,7 @@ jobs:
       - name: Push
         run: |
           echo "Pushing codebase to new repository..."
-          git remote add origin https://${{ env.GITHUB_TOKEN }}@github.com/${{ github.repository_owner }}/${{ env.REPO_NAME }}.git
+          git remote add origin https://${{ env.GITHUB_TOKEN }}@github.com/${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}.git
           git push -u origin gh-pages --force
           echo "Repository data pushed!"
       - name: Request GitHub Pages deployment
@@ -71,7 +72,7 @@ jobs:
             --include \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2026-03-10" \
-            /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds || true
+            /repos/${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}/pages/builds || true
           echo "Deployment requested!"
       - name: Wait for deployment to finish
         run: |
@@ -86,7 +87,7 @@ jobs:
               exit 1
             fi
 
-            STATUS=$(gh api "repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}/pages/builds/latest" --jq '.status')
+            STATUS=$(gh api "repos/${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}/pages/builds/latest" --jq '.status')
 
             if [ "$STATUS" = "built" ]; then
               echo "Deployment complete!"
