@@ -54,7 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           echo "Committing changes..."
-          git add .
+          git add *
           git commit -m "Codebase from pull request #${{ env.PR_NUM }}"
           echo "Committed pull request codebase!"
       - name: Push
