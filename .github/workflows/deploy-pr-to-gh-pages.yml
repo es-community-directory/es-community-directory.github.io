@@ -1,13 +1,14 @@
+# Running code from someone else's repository isn't always safe.
+# Currently this workflow does nothing but copy files, so we're fine.
+# However, we should ensure we don't run code from the pull request
+# when updating this workflow in the future.
+
+# todos before merge
+# - set this policy up: https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target
+# - add secrets to main repo
+
 name: Deploy Pull Request
 
-# POTENTIAL SECURITY VULNERABILITY
-# We run using unknown code from someone else's repository.
-# This isn't an issue if we're just copying, but we should
-# make sure we don't run code from the pull request when
-# updating this workflow in the future.
-
-# todo: remove below comment before merging workflow file
-# note: we will need to set https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target on the main repo
 on:
   pull_request_target:
     types:
