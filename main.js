@@ -294,7 +294,7 @@ const DIRECTORY = {
 	},
 	// Anarchist2
 	anarchist2: {
-		name: "Anarchist21",
+		name: "Anarchist213",
 		avatar: "./img/avatars/anarchist2.png",
 		status: 2,
 		pronouns: "she/her",
