@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       REPO_NAME: "pr-${{ github.event.pull_request.number }}-deployment"
+      REPO_OWNER: "es-community-directory"
       GH_TOKEN: ${{ secrets.REPO_DELETION_KEY }}
     steps:
       - name: Delete Repository
@@ -23,4 +24,4 @@ jobs:
             --method DELETE \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2026-03-10" \
-            /repos/${{ github.repository_owner }}/${{ env.REPO_NAME }}
+            /repos/${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}
