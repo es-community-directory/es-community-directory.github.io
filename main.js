@@ -279,6 +279,19 @@ const DIRECTORY = {
 		// sheragi | subsidurial | successor | syndicate | unfettered | wanderer
 		badges: ["compass"],
 	},
+	// 0110
+	_0110: {
+		name: "0110",
+		aka: {},
+		avatar: "./img/avatars/unknown.png",
+		status: 0,
+		pronouns: "he/him",
+		country: "us",
+		github: "https://github.com/octocat",
+		roles: ["Core Member", "Community Organizer"],
+		description: `A fancy new user who exists mainly to provide an example of the deployment workflow. Joined the community a few days ago.`,
+		quote: `"It finally works!"`,
+	},
 	// 1010todd
 	_1010todd: {
 		name: "1010todd",
